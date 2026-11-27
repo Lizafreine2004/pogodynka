@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Repository\LocationRepository;
-use App\Repository\MeasurementRepository;
+use App\Service\WeatherUtil;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -14,7 +14,7 @@ class WeatherController extends AbstractController
     public function city(
         string $cityName,
         LocationRepository $locationRepository,
-        MeasurementRepository $measurementRepository
+        WeatherUtil $util
     ): Response {
         $location = $locationRepository->findOneBy(['name' => $cityName]);
 
@@ -22,7 +22,7 @@ class WeatherController extends AbstractController
             throw $this->createNotFoundException('Lokalizacja nie została znaleziona.');
         }
 
-        $measurements = $measurementRepository->findByLocation($location);
+        $measurements = $util->getWeatherForLocation($location);
 
         return $this->render('weather/city.html.twig', [
             'location' => $location,

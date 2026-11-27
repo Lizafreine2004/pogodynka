@@ -109,4 +109,18 @@ class Measurement
 
         return $this;
     }
+
+    public function getCelsius(): ?float
+    {
+        return $this->temperature;
+    }
+
+    public function getFahrenheit(): ?float
+    {
+        if ($this->temperature === null) {
+            return null;
+        }
+
+        return ($this->temperature * 9 / 5) + 32;
+    }
 }
